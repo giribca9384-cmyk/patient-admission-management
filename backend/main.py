@@ -11,11 +11,12 @@ app = FastAPI(title="Patient Management API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 class Patient(BaseModel):
     name: str = Field(pattern=r"^[A-Za-z ]+$")
@@ -42,16 +43,15 @@ def create_table():
     cursor = connection.cursor()
 
     cursor.execute("""
-        IF OBJECT_ID('Patients', 'U') IS NULL
-        CREATE TABLE Patients (
-            id INT IDENTITY(1,1) PRIMARY KEY,
+        CREATE TABLE IF NOT EXISTS patients (
+            id SERIAL PRIMARY KEY,
             name VARCHAR(100) NOT NULL,
-            age INT NOT NULL,
+            age INTEGER NOT NULL,
             gender VARCHAR(20) NOT NULL,
             ward VARCHAR(50) NOT NULL,
             department VARCHAR(50) NOT NULL,
             doctor VARCHAR(100) NOT NULL,
-            admissionDate DATE NOT NULL,
+            admission_date DATE NOT NULL,
             status VARCHAR(20) NOT NULL DEFAULT 'Admitted'
         )
     """)
@@ -67,7 +67,7 @@ def startup():
 
 
 def get_patient_data(cursor):
-    columns = [column[0] for column in cursor.description]
+    columns = [column.name for column in cursor.description]
     return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
 
@@ -77,9 +77,9 @@ def add_patient(patient: Patient):
     cursor = connection.cursor()
 
     cursor.execute("""
-        INSERT INTO Patients
-        (name, age, gender, ward, department, doctor, admissionDate, status)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO patients
+        (name, age, gender, ward, department, doctor, admission_date, status)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
     """, (
         patient.name, patient.age, patient.gender,
         patient.ward, patient.department, patient.doctor,
@@ -103,23 +103,27 @@ def get_patients(
     connection = get_connection()
     cursor = connection.cursor()
 
-    query = "SELECT * FROM Patients WHERE 1=1"
+    query = """
+        SELECT id, name, age, gender, ward, department, doctor,
+               admission_date AS "admissionDate", status
+        FROM patients WHERE 1=1
+    """
     values = []
 
     if search:
-        query += " AND name LIKE ?"
+        query += " AND name ILIKE %s"
         values.append(f"%{search}%")
 
     if ward:
-        query += " AND ward = ?"
+        query += " AND ward = %s"
         values.append(ward)
 
     if department:
-        query += " AND department = ?"
+        query += " AND department = %s"
         values.append(department)
 
     if doctor:
-        query += " AND doctor = ?"
+        query += " AND doctor = %s"
         values.append(doctor)
 
     query += " ORDER BY id DESC"
@@ -139,10 +143,10 @@ def update_patient(patient_id: int, patient: Patient):
     cursor = connection.cursor()
 
     cursor.execute("""
-        UPDATE Patients SET
-        name=?, age=?, gender=?, ward=?,
-        department=?, doctor=?, admissionDate=?, status=?
-        WHERE id=?
+        UPDATE patients SET
+        name=%s, age=%s, gender=%s, ward=%s,
+        department=%s, doctor=%s, admission_date=%s, status=%s
+        WHERE id=%s
     """, (
         patient.name, patient.age, patient.gender,
         patient.ward, patient.department, patient.doctor,
@@ -167,7 +171,10 @@ def delete_patient(patient_id: int):
     connection = get_connection()
     cursor = connection.cursor()
 
-    cursor.execute("DELETE FROM Patients WHERE id = ?", (patient_id,))
+    cursor.execute(
+        "DELETE FROM patients WHERE id = %s",
+        (patient_id,)
+    )
     connection.commit()
 
     if cursor.rowcount == 0:
@@ -187,10 +194,9 @@ def discharge_patient(patient_id: int):
     cursor = connection.cursor()
 
     cursor.execute(
-        "UPDATE Patients SET status = 'Discharged' WHERE id = ?",
+        "UPDATE patients SET status = 'Discharged' WHERE id = %s",
         (patient_id,)
     )
-
     connection.commit()
 
     if cursor.rowcount == 0:

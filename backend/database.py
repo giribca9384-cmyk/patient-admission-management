@@ -1,27 +1,15 @@
 
 import os
-import pyodbc
+import psycopg2
+from dotenv import load_dotenv
 
-SERVER = os.getenv("DB_SERVER", r"AJITH_PERSONAL\AJITH")
-DATABASE = os.getenv("DB_DATABASE", "PatientManagementDB")
-USERNAME = os.getenv("DB_USERNAME")
-PASSWORD = os.getenv("DB_PASSWORD")
-DRIVER = os.getenv("DB_DRIVER", "ODBC Driver 17 for SQL Server")
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 
 def get_connection():
-    connection_string = (
-        f"DRIVER={{{DRIVER}}};"
-        f"SERVER={SERVER};"
-        f"DATABASE={DATABASE};"
-    )
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL is not configured")
 
-    if USERNAME and PASSWORD:
-        connection_string += (
-            f"UID={USERNAME};"
-            f"PWD={PASSWORD};"
-        )
-    else:
-        connection_string += "Trusted_Connection=yes;"
-
-    return pyodbc.connect(connection_string)
+    return psycopg2.connect(DATABASE_URL)

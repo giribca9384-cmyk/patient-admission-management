@@ -2,8 +2,9 @@
 import { useState, useEffect, useCallback } from "react";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:8000/api/patients";
-
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "http://127.0.0.1:8000/api/patients";
 function App() {
   const doctors = ["Dr. Kumar", "Dr. Priya", "Dr. Arun"];
   const wards = ["General Ward", "ICU", "Private Ward"];
