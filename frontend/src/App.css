@@ -1,0 +1,233 @@
+
+/* Main Application */
+
+.app {
+  min-height: 100vh;
+  background-color: #F5F7FB;
+  font-family: Arial, sans-serif;
+  color: #1E293B;
+}
+
+/* Header */
+
+.header {
+  background-color: #FFFFFF;
+  padding: 20px 40px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.header h1 {
+  font-size: 24px;
+  margin: 0;
+  color: #2563EB;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: #64748B;
+  font-size: 14px;
+}
+
+/* Main Container */
+
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 25px;
+}
+
+/* Page Title */
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-title h2 {
+  font-size: 22px;
+}
+
+/* Add Patient Button */
+
+.add-btn {
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.add-btn:hover {
+  background-color: #1D4ED8;
+}
+
+/* Statistics */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: #64748B;
+  margin: 0 0 15px;
+}
+
+.stat-card p {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Patient Section */
+
+.patient-section {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+}
+
+.patient-section h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+  .header {
+    padding: 18px 20px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .container {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+}
+
+
+
+/* Patient Form */
+
+.form-section {
+  margin-bottom: 25px;
+}
+
+.form-section form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+
+.form-section label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-section input,
+.form-section select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #FFFFFF;
+}
+
+.form-section input:focus,
+.form-section select:focus {
+  outline: none;
+  border-color: #2563EB;
+}
+
+.form-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cancel-btn {
+  padding: 12px 20px;
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .form-section form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 14px;
+}
+
+th {
+  background-color: #F5F7FB;
+  color: #475569;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background: #FFFFFF;
+}
