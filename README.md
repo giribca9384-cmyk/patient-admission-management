@@ -57,13 +57,13 @@ The backend creates the Patients table automatically when it starts.
 ## Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](dasbord.png)
 
 ### Add Patient
-![Add Patient](screenshots/add-patient.png)
+![Add Patient](add%20paticent.png)
 
 ### Patient Records
-![Patient Records](screenshots/patient-records.png)
+![Patient Records](patient%20record.png)
 
 ## Author
 
