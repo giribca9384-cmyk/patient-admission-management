@@ -54,6 +54,16 @@ Configure your SQL Server connection before starting the backend.
 Database: `PatientManagementDB`
 
 The backend creates the Patients table automatically when it starts.
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Add Patient
+![Add Patient](screenshots/add-patient.png)
+
+### Patient Records
+![Patient Records](screenshots/patient-records.png)
 
 ## Author
 
